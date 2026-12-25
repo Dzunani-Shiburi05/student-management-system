@@ -34,6 +34,25 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.println("Empty name rejected");
         }
+
+
+        try {
+            new Student("Test", "Person", -5, "test@example.com", "IT");
+            System.out.println("BUG: age -5 was accepted");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        Student first = new Student("Thabo", "Mokoena", 20, "thabo@example.com", "IT");
+        Student second = new Student("Lerato", "Dlamini", 22, "lerato@example.com", "IT");
+
+        System.out.println(first.getStudentID());  // should be 1
+        System.out.println(second.getStudentID());
+
+        first.setAge(30);
+        first.setCourse("Networking");
+        System.out.println(first.getAge());    // should be 30
+        System.out.println(first.getCourse()); // should be Networking
     }
 
 }
