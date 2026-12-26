@@ -81,6 +81,10 @@ public class Main {
         System.out.println(manager.getTotalStudents());  // 1
         System.out.println(manager.deleteStudent(99));   // false
 
+        System.out.println(manager.searchByFirstName("thabo").size());
+        System.out.println(manager.searchByCourse("networking").size());
+        System.out.println(manager.searchByLastName("Nobody").isEmpty());
+
     }
 
 

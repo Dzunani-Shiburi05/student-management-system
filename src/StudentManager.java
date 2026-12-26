@@ -38,6 +38,42 @@ public class StudentManager {
         return true;
     }
 
+    public ArrayList<Student> searchByFirstName(String firstName) {
+          ArrayList<Student> results = new ArrayList<>();
+
+          for (Student student : students) {
+                 if(student.getFirstName().equalsIgnoreCase(firstName)) {
+                     results.add(student);
+                 }
+          }
+            return results;
+    }
+
+    public ArrayList<Student> searchByLastName(String lastName){
+        ArrayList<Student> results = new ArrayList<>();
+
+        for (Student student : students){
+            if( student.getLastName().equalsIgnoreCase(lastName)){
+                results.add(student);
+            }
+        }
+         return results;
+
+    }
+
+    public ArrayList<Student> searchByCourse(String course){
+        ArrayList<Student> results = new ArrayList<>();
+
+        for(Student student : students){
+            if(student.getCourse().equalsIgnoreCase(course)){
+                results.add(student);
+            }
+        }
+        return results;
+    }
+
+
+
 
 
 
