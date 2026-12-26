@@ -68,7 +68,13 @@ public class Main {
         System.out.println(GradeCalculator.category(50));   // Pass
         System.out.println(GradeCalculator.category(49));   // Fail
 
+        StudentManager manager = new StudentManager();
+        manager.addStudent(first);
+        manager.addStudent(second);
 
+        System.out.println(manager.getTotalStudents());           // 2
+        System.out.println(manager.findById(2).getFirstName());   // Lerato
+        System.out.println(manager.findById(99));                 // null
 
     }
 
