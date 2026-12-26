@@ -59,6 +59,16 @@ public class Main {
         first.updateMark("programming", 90);
         first.printSubjects();
 
+        System.out.println(GradeCalculator.highest(first.getSubjects()));
+        System.out.println(GradeCalculator.lowest(first.getSubjects()));// 90.0
+        System.out.println(GradeCalculator.average(first.getSubjects()));
+
+        System.out.println(GradeCalculator.category(75));   // Distinction
+        System.out.println(GradeCalculator.category(74.5)); // Pass with Merit
+        System.out.println(GradeCalculator.category(50));   // Pass
+        System.out.println(GradeCalculator.category(49));   // Fail
+
+
 
     }
 
