@@ -52,7 +52,18 @@ public class Main {
         first.setAge(30);
         first.setCourse("Networking");
         System.out.println(first.getAge());    // should be 30
-        System.out.println(first.getCourse()); // should be Networking
+        System.out.println(first.getCourse());// should be Networking
+
+        first.addSubject("Programming", 78);
+        first.addSubject("Networking", 82);
+        first.updateMark("programming", 90);
+        first.printSubjects();
+
+
     }
+
+
+
+
 
 }
