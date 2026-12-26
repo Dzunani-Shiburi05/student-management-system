@@ -24,7 +24,29 @@ public class StudentManager {
         return students.size();
     }
 
+
+
+    public boolean deleteStudent(int id) {
+        // 1. find the student
+        // 2. if there isn't one, return false
+        // 3. remove them and return true
+        Student student =findById(id);
+        if (student == null){
+            return false;
+        }
+        students.remove(student);
+        return true;
     }
+
+
+
+
+
+}
+
+
+
+
 
 
 

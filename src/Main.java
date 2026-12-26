@@ -76,6 +76,11 @@ public class Main {
         System.out.println(manager.findById(2).getFirstName());   // Lerato
         System.out.println(manager.findById(99));                 // null
 
+
+        System.out.println(manager.deleteStudent(2));    // true
+        System.out.println(manager.getTotalStudents());  // 1
+        System.out.println(manager.deleteStudent(99));   // false
+
     }
 
 
