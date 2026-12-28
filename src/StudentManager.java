@@ -24,6 +24,10 @@ public class StudentManager {
         return students.size();
     }
 
+    public ArrayList<Student> getStudents() {
+        return new ArrayList<>(students);
+    }
+
 
 
     public boolean deleteStudent(int id) {

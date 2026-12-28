@@ -14,6 +14,7 @@ public class Main {
 
             System.out.println("\n===== STUDENT MANAGEMENT SYSTEM =====");
             System.out.println("1. Register New Student");
+            System.out.println("2. View All Students");
             System.out.println("9. Display Total Students");
             System.out.println("0. Exit");
 
@@ -65,6 +66,19 @@ public class Main {
 
                     break;
 
+                case "2":
+
+                    if (manager.getStudents().isEmpty()) {
+                        System.out.println("No students registered.");
+                    } else {
+
+                        for (Student student : manager.getStudents()) {
+                            printStudent(student);
+                        }
+                    }
+
+                    break;
+
                 case "9":
 
                     System.out.println("Total Students: " + manager.getTotalStudents());
@@ -85,5 +99,19 @@ public class Main {
         }
 
         scanner.close();
+
+
     }
+    private static void printStudent(Student student) {
+
+        System.out.println("\n----------------------------");
+        System.out.println("Student ID: " + student.getStudentID());
+        System.out.println("Full Name: " + student.getFirstName()
+                + " " + student.getLastName());
+        System.out.println("Age: " + student.getAge());
+        System.out.println("Email: " + student.getEmail());
+        System.out.println("Course: " + student.getCourse());
+        System.out.println("----------------------------");
+    }
+
 }
