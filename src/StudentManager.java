@@ -43,14 +43,14 @@ public class StudentManager {
     }
 
     public ArrayList<Student> searchByFirstName(String firstName) {
-          ArrayList<Student> results = new ArrayList<>();
+        ArrayList<Student> results = new ArrayList<>();
 
-          for (Student student : students) {
-                 if(student.getFirstName().equalsIgnoreCase(firstName)) {
-                     results.add(student);
-                 }
-          }
-            return results;
+        for (Student student : students) {
+            if(student.getFirstName().equalsIgnoreCase(firstName)) {
+                results.add(student);
+            }
+        }
+        return results;
     }
 
     public ArrayList<Student> searchByLastName(String lastName){
@@ -61,7 +61,7 @@ public class StudentManager {
                 results.add(student);
             }
         }
-         return results;
+        return results;
 
     }
 
@@ -74,6 +74,18 @@ public class StudentManager {
             }
         }
         return results;
+
+
+    }
+
+    public ArrayList<Student> getStudentsSortedBySurname() {
+
+        ArrayList<Student> sortedStudents = getStudents();
+
+        sortedStudents.sort((student1, student2) ->
+                student1.getLastName().compareToIgnoreCase(student2.getLastName()));
+
+        return sortedStudents;
     }
 
 
@@ -83,10 +95,3 @@ public class StudentManager {
 
 
 }
-
-
-
-
-
-
-

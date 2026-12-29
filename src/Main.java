@@ -22,6 +22,7 @@ public class Main {
             System.out.println("7. Manage Academic Marks");
             System.out.println("8. View Academic Performance");
             System.out.println("9. Display Total Students");
+            System.out.println("10. Sort Students by Surname");
             System.out.println("0. Exit");
 
             System.out.print("Enter your choice: ");
@@ -149,9 +150,11 @@ public class Main {
                         printStudent(student);
 
                     } catch (NumberFormatException e) {
-                        System.out.println("Invalid age. Please enter a number.");
+                        System.out.println("Invalid input. Please enter a number for ID or age.");
+                        System.out.println("Update stopped. Changes entered before this error were saved.");
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
+                        System.out.println("Update stopped. Changes entered before this error were saved.");
                     }
                     break;
 
@@ -216,21 +219,21 @@ public class Main {
 
                         case "2":
                             System.out.print("Enter first name: ");
-                            String name = scanner.nextLine();
+                            String name = scanner.nextLine().trim();
 
                             printResults(manager.searchByFirstName(name));
                             break;
 
                         case "3":
                             System.out.print("Enter last name: ");
-                            String lastN = scanner.nextLine();
+                            String lastN = scanner.nextLine().trim();
 
                             printResults(manager.searchByLastName(lastN));
                             break;
 
                         case "4":
                             System.out.print("Enter course: ");
-                            String courses = scanner.nextLine();
+                            String courses = scanner.nextLine().trim();
 
                             printResults(manager.searchByCourse(courses));
                             break;
@@ -264,7 +267,7 @@ public class Main {
 
                             case "1":
                                 System.out.print("Enter subject name: ");
-                                String name = scanner.nextLine();
+                                String name = scanner.nextLine().trim();
 
                                 System.out.print("Enter mark: ");
                                 double mark = Double.parseDouble(scanner.nextLine().trim());
@@ -276,7 +279,7 @@ public class Main {
 
                             case "2":
                                 System.out.print("Enter subject name: ");
-                                String subjectName = scanner.nextLine();
+                                String subjectName = scanner.nextLine().trim();
 
                                 System.out.print("Enter new mark: ");
                                 double newMark = Double.parseDouble(scanner.nextLine().trim());
@@ -354,6 +357,15 @@ public class Main {
                 case "0":
                     running = false;
                     System.out.println("Exiting Student Management System...");
+                    break;
+
+                case "10":
+                    System.out.println("\n===== STUDENTS SORTED BY SURNAME =====");
+
+                    ArrayList<Student> sortedStudents = manager.getStudentsSortedBySurname();
+
+                    printResults(sortedStudents);
+
                     break;
 
                 default:

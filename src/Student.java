@@ -49,7 +49,8 @@ public class Student {
     }
 
     public void setEmail(String email) {
-        if (email == null || !email.contains("@")) {
+        if (email == null || !email.contains("@")
+                || email.indexOf(".", email.indexOf("@")) == -1) {
             throw new IllegalArgumentException("Invalid email.");
         }
         this.email = email;
@@ -91,7 +92,7 @@ public class Student {
 
     public void printSubjects() {
         for (Subject subj : subjects) {
-            System.out.println(subj.getName() + ": " + subj.getMark());
+            System.out.println(subj);
         }
     }
 

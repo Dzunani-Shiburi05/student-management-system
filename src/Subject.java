@@ -15,7 +15,7 @@ public class Subject {
     public double getMark() { return mark; }
 
     public void setMark(double mark) {
-        if (mark < 0 || mark > 100) {
+        if (Double.isNaN(mark) || mark < 0 || mark > 100) {
             throw new IllegalArgumentException("Invalid marks.");
         }
         this.mark = mark;
