@@ -94,4 +94,6 @@ public class Student {
             System.out.println(subj.getName() + ": " + subj.getMark());
         }
     }
+
+
 }

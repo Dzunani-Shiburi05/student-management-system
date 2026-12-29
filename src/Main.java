@@ -15,6 +15,7 @@ public class Main {
             System.out.println("\n===== STUDENT MANAGEMENT SYSTEM =====");
             System.out.println("1. Register New Student");
             System.out.println("2. View All Students");
+            System.out.println("3. View Student Details");
             System.out.println("9. Display Total Students");
             System.out.println("0. Exit");
 
@@ -79,6 +80,33 @@ public class Main {
 
                     break;
 
+
+                case "3":
+
+                    try {
+                        System.out.print("Enter Student ID: ");
+                        int id = Integer.parseInt(scanner.nextLine().trim());
+
+                        Student student = manager.findById(id);
+
+                        if (student == null) {                  // nobody found
+                            System.out.println("Student not found.");
+                        } else {                                // safe to use student
+                            printStudent(student);
+
+                            if (student.getSubjects().isEmpty()) {
+                                System.out.println("No marks captured yet.");
+                            } else {
+                                System.out.println("\nStudent Marks:");
+                                student.printSubjects();
+                            }
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid ID. Please enter a number.");
+                    }
+
+                    break;
+
                 case "9":
 
                     System.out.println("Total Students: " + manager.getTotalStudents());
@@ -96,10 +124,10 @@ public class Main {
 
                     System.out.println("Invalid choice. Try again.");
             }
+
         }
 
         scanner.close();
-
 
     }
     private static void printStudent(Student student) {
@@ -111,7 +139,10 @@ public class Main {
         System.out.println("Age: " + student.getAge());
         System.out.println("Email: " + student.getEmail());
         System.out.println("Course: " + student.getCourse());
+        System.out.println("3. View Student Details");
         System.out.println("----------------------------");
+
+
     }
 
 }
