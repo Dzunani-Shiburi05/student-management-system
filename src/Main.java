@@ -17,6 +17,7 @@ public class Main {
             System.out.println("2. View All Students");
             System.out.println("3. View Student Details");
             System.out.println("4. Update Student Information");
+            System.out.println("5. Delete Student");
             System.out.println("9. Display Total Students");
             System.out.println("0. Exit");
 
@@ -171,6 +172,43 @@ public class Main {
                     }
 
                     break;
+
+
+                case "5":
+
+                    try {
+                        System.out.print("Enter Student ID: ");
+                        int id = Integer.parseInt(scanner.nextLine().trim());
+
+                        Student student = manager.findById(id);
+
+                        if (student == null) {
+                            System.out.println("Student not found.");
+                            break;
+                        }
+
+                        System.out.println("\nStudent to be deleted:");
+                        printStudent(student);
+
+                        System.out.print("\nAre you sure? (y/n): ");
+                        String answer = scanner.nextLine();
+
+                        if (answer.trim().equalsIgnoreCase("y")) {
+
+                            manager.deleteStudent(id);
+
+                            System.out.println("Student deleted successfully!");
+
+                        } else {
+                            System.out.println("Deletion cancelled.");
+                        }
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid ID. Please enter a number.");
+                    }
+
+                    break;
+
 
 
                 case "9":
