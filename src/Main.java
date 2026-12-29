@@ -1,5 +1,6 @@
 
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Main {
 
@@ -18,6 +19,7 @@ public class Main {
             System.out.println("3. View Student Details");
             System.out.println("4. Update Student Information");
             System.out.println("5. Delete Student");
+            System.out.println("6. Search Students");
             System.out.println("9. Display Total Students");
             System.out.println("0. Exit");
 
@@ -82,7 +84,6 @@ public class Main {
 
                     break;
 
-
                 case "3":
 
                     try {
@@ -91,9 +92,9 @@ public class Main {
 
                         Student student = manager.findById(id);
 
-                        if (student == null) {                  // nobody found
+                        if (student == null) {
                             System.out.println("Student not found.");
-                        } else {                                // safe to use student
+                        } else {
                             printStudent(student);
 
                             if (student.getSubjects().isEmpty()) {
@@ -108,8 +109,6 @@ public class Main {
                     }
 
                     break;
-
-
 
                 case "4":
 
@@ -173,7 +172,6 @@ public class Main {
 
                     break;
 
-
                 case "5":
 
                     try {
@@ -209,7 +207,71 @@ public class Main {
 
                     break;
 
+                case "6":
 
+                    System.out.println("\n===== SEARCH STUDENTS =====");
+                    System.out.println("1. Search by Student ID");
+                    System.out.println("2. Search by First Name");
+                    System.out.println("3. Search by Last Name");
+                    System.out.println("4. Search by Course");
+
+                    System.out.print("Enter search choice: ");
+                    String searchChoice = scanner.nextLine();
+
+                    switch (searchChoice) {
+
+                        case "1":
+
+                            try {
+                                System.out.print("Enter Student ID: ");
+                                int id = Integer.parseInt(scanner.nextLine().trim());
+
+                                Student student = manager.findById(id);
+
+                                if (student == null) {
+                                    System.out.println("Student not found.");
+                                } else {
+                                    printStudent(student);
+                                }
+
+                            } catch (NumberFormatException e) {
+                                System.out.println("Invalid ID. Please enter a number.");
+                            }
+
+                            break;
+
+                        case "2":
+
+                            System.out.print("Enter first name: ");
+                            String name = scanner.nextLine();
+
+                            printResults(manager.searchByFirstName(name));
+
+                            break;
+
+                        case "3":
+
+                            System.out.print("Enter last name: ");
+                            String lastN = scanner.nextLine();
+
+                            printResults(manager.searchByLastName(lastN));
+
+                            break;
+
+                        case "4":
+
+                            System.out.print("Enter course: ");
+                            String courses = scanner.nextLine();
+
+                            printResults(manager.searchByCourse(courses));
+
+                            break;
+
+                        default:
+                            System.out.println("Invalid search choice.");
+                    }
+
+                    break;
 
                 case "9":
 
@@ -234,6 +296,7 @@ public class Main {
         scanner.close();
 
     }
+
     private static void printStudent(Student student) {
 
         System.out.println("\n----------------------------");
@@ -243,10 +306,22 @@ public class Main {
         System.out.println("Age: " + student.getAge());
         System.out.println("Email: " + student.getEmail());
         System.out.println("Course: " + student.getCourse());
-        System.out.println("3. View Student Details");
         System.out.println("----------------------------");
 
+    }
 
+    private static void printResults(ArrayList<Student> results) {
+
+        if (results.isEmpty()) {
+            System.out.println("No matching students found.");
+        } else {
+
+            System.out.println("\n===== SEARCH RESULTS =====");
+
+            for (Student student : results) {
+                printStudent(student);
+            }
+        }
     }
 
 }
