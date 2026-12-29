@@ -16,6 +16,7 @@ public class Main {
             System.out.println("1. Register New Student");
             System.out.println("2. View All Students");
             System.out.println("3. View Student Details");
+            System.out.println("4. Update Student Information");
             System.out.println("9. Display Total Students");
             System.out.println("0. Exit");
 
@@ -106,6 +107,71 @@ public class Main {
                     }
 
                     break;
+
+
+
+                case "4":
+
+                    try {
+                        System.out.print("Enter Student ID: ");
+                        int id = Integer.parseInt(scanner.nextLine().trim());
+
+                        Student student = manager.findById(id);
+
+                        if (student == null) {
+                            System.out.println("Student not found.");
+                            break;
+                        }
+
+                        System.out.println("\nPress Enter to keep the current information.");
+
+                        System.out.print("New first name (" + student.getFirstName() + "): ");
+                        String firstName = scanner.nextLine();
+
+                        if (!firstName.trim().isEmpty()) {
+                            student.setFirstName(firstName);
+                        }
+
+                        System.out.print("New last name (" + student.getLastName() + "): ");
+                        String lastName = scanner.nextLine();
+
+                        if (!lastName.trim().isEmpty()) {
+                            student.setLastName(lastName);
+                        }
+
+                        System.out.print("New age (" + student.getAge() + "): ");
+                        String ageInput = scanner.nextLine();
+
+                        if (!ageInput.trim().isEmpty()) {
+                            student.setAge(Integer.parseInt(ageInput.trim()));
+                        }
+
+                        System.out.print("New email (" + student.getEmail() + "): ");
+                        String email = scanner.nextLine();
+
+                        if (!email.trim().isEmpty()) {
+                            student.setEmail(email);
+                        }
+
+                        System.out.print("New course (" + student.getCourse() + "): ");
+                        String course = scanner.nextLine();
+
+                        if (!course.trim().isEmpty()) {
+                            student.setCourse(course);
+                        }
+
+                        System.out.println("\nStudent information updated successfully!");
+                        printStudent(student);
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid input. Please enter a valid number for age or ID.");
+
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
+                    }
+
+                    break;
+
 
                 case "9":
 
