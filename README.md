@@ -21,9 +21,6 @@ A Java console application for managing student records and marks.
 2. Open it in IntelliJ IDEA.
 3. Run Main.java.
 
-## What I Learned
-(Write two or three sentences here.)
 
-## Future Improvements
-- Sort students by surname
-- Save records to a file
+
+
