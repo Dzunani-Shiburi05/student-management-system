@@ -20,6 +20,7 @@ public class Main {
             System.out.println("5. Delete Student");
             System.out.println("6. Search Students");
             System.out.println("7. Manage Academic Marks");
+            System.out.println("8. View Academic Performance");
             System.out.println("9. Display Total Students");
             System.out.println("0. Exit");
 
@@ -296,6 +297,55 @@ public class Main {
                     }
 
                     break;
+
+                case "8":
+                    System.out.println("\n===== ACADEMIC PERFORMANCE =====");
+
+                    try {
+                        System.out.print("Enter Student ID: ");
+                        int id = Integer.parseInt(scanner.nextLine().trim());
+
+                        Student student = manager.findById(id);
+
+                        if (student == null) {
+                            System.out.println("Student not found.");
+                            break;
+                        }
+
+                        ArrayList<Subject> subjects = student.getSubjects();
+
+                        if (subjects.isEmpty()) {
+                            System.out.println("No marks captured yet.");
+                            break;
+                        }
+
+                        System.out.println("\nStudent: " + student.getFirstName()
+                                + " " + student.getLastName());
+
+                        System.out.println("\n===== SUBJECT MARKS =====");
+
+                        for (Subject subject : subjects) {
+                            System.out.println(subject);
+                        }
+
+                        double average = GradeCalculator.average(subjects);
+                        double highest = GradeCalculator.highest(subjects);
+                        double lowest = GradeCalculator.lowest(subjects);
+                        String category = GradeCalculator.category(average);
+
+                        System.out.printf("%nAverage: %.2f%%%n", average);
+                        System.out.printf("Highest Mark: %.2f%%%n", highest);
+                        System.out.printf("Lowest Mark: %.2f%%%n", lowest);
+                        System.out.println("Category: " + category);
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid ID. Please enter a number.");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
+                    }
+
+                    break;
+
 
                 case "9":
                     System.out.println("Total Students: " + manager.getTotalStudents());

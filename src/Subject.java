@@ -20,4 +20,9 @@ public class Subject {
         }
         this.mark = mark;
     }
+
+    @Override
+    public String toString() {
+        return getName() + ": " + getMark() + "%";
+    }
 }
